@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    min-height: 100%;
+  }
+
+  body {
+    background-color: rgb(42, 37, 18);
+    color: rgb(230, 220, 190);
+    font-family: 'Segoe UI', sans-serif;
+  }
+}
+
+/* ── Navbar ── */
+.navbar {
+  width: 100%;
+  padding: 16px 40px;
+  background: rgb(55, 49, 24);
+  border-bottom: 1px solid rgb(90, 80, 40);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgb(230, 215, 160);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-btn {
+  font-size: 1rem;
+  padding: 6px 18px;
+  background: rgb(120, 100, 40);
+  color: rgb(240, 225, 170);
+  border-radius: 8px;
+  border: 1px solid rgb(150, 130, 60);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.nav-btn:hover {
+  background: rgb(145, 122, 50);
+}
+
+/* ── Count Badge ── */
+.count-badge {
+  background: rgb(190, 155, 50);
+  color: rgb(40, 35, 10);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* ── Tabs ── */
+.tabs-wrap {
+  width: 100%;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgb(50, 44, 20);
+  border-bottom: 1px solid rgb(80, 72, 35);
+}
+
+.tab-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-links {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-btn {
+  font-size: 1rem;
+  padding: 6px 20px;
+  border-radius: 8px;
+  border: 1px solid rgb(100, 88, 42);
+  background: rgb(65, 58, 28);
+  color: rgb(200, 185, 130);
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  background: rgb(90, 80, 38);
+}
+
+.tab-btn.active {
+  background: rgb(160, 130, 45);
+  color: rgb(40, 35, 10);
+  font-weight: 700;
+  border-color: rgb(190, 160, 60);
+}
+
+/* ── Searchbar ── */
+.searchdiv {
+  padding: 16px 40px;
+  background: rgb(55, 49, 24);
+  border-bottom: 1px solid rgb(90, 80, 40);
+  display: flex;
+  justify-content: center;
+}
+
+.searchdiv form {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 680px;
+}
+
+.searchdiv input {
+  flex: 1;
+  padding: 10px 20px;
+  font-size: 1.1rem;
+  background: rgb(65, 58, 28);
+  border: 1px solid rgb(110, 96, 45);
+  border-radius: 10px;
+  color: rgb(230, 215, 160);
+  outline: none;
+  transition: border 0.2s;
+}
+
+.searchdiv input::placeholder {
+  color: rgb(150, 135, 90);
+}
+
+.searchdiv input:focus {
+  border-color: rgb(180, 150, 60);
+}
+
+.searchdiv button {
+  padding: 10px 24px;
+  font-size: 1.1rem;
+  background: rgb(140, 115, 42);
+  border: 1px solid rgb(170, 140, 55);
+  border-radius: 10px;
+  color: rgb(240, 225, 170);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.searchdiv button:hover {
+  background: rgb(165, 138, 52);
+}
+
+/* ── Page Wrap ── */
+.page-wrap {
+  min-height: 100vh;
+}
+
+/* ── Grid ── */
+.grid-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  padding: 36px 24px 60px;
+}
+
+/* ── Card ── */
+.card-item {
+  width: 288px;
+  height: 288px;
+  background: rgb(60, 53, 26);
+  border: 1px solid rgb(95, 84, 40);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Media inside card ── */
+.media-wrap {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.media-wrap.visible {
+  opacity: 1;
+}
+
+.media-wrap img,
+.media-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ── Skeleton ── */
+.skeleton {
+  position: absolute;
+  inset: 0;
+  background: rgb(68, 60, 29);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-img {
+  width: 100%;
+  height: 85%;
+  background: rgb(82, 73, 35);
+  border-radius: 8px;
+}
+
+.skeleton-line {
+  width: 60%;
+  height: 12px;
+  background: rgb(82, 73, 35);
+  border-radius: 6px;
+}
+
+/* ── Card Footer ── */
+.card-footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: linear-gradient(to top, rgba(30, 26, 10, 0.88), rgba(30, 26, 10, 0.0));
+}
+
+.type-badge {
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  background: rgba(160, 130, 45, 0.35);
+  color: rgb(230, 210, 155);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 150, 60, 0.4);
+}
+
+/* ── Save / Remove buttons ── */
+.save-btn {
+  font-size: 0.85rem;
+  padding: 4px 14px;
+  border-radius: 8px;
+  border: 1px solid rgb(150, 125, 48);
+  background: rgb(120, 98, 36);
+  color: rgb(240, 225, 170);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: rgb(150, 124, 46);
+}
+
+.save-btn.saved {
+  background: rgb(70, 90, 50);
+  border-color: rgb(90, 115, 65);
+  color: rgb(170, 210, 140);
+  cursor: default;
+}
+
+.remove-btn {
+  font-size: 0.85rem;
+  padding: 4px 14px;
+  border-radius: 8px;
+  border: 1px solid rgb(130, 60, 50);
+  background: rgb(110, 48, 40);
+  color: rgb(255, 200, 190);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.remove-btn:hover {
+  background: rgb(145, 62, 52);
+}
+
+/* ── Empty State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 80px 20px;
+  color: rgb(160, 145, 100);
+  font-size: 1.2rem;
+}
+
+/* ── Pulse animation ── */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+
+  
+}
